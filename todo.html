@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>My-todo-app</h1>
+    <input type="text" id="inputText" placeholder="Enter task...">
+    <button id="butn">Add task</button>
+    <ul>
+        <li>first</li>
+        <li>second</li>
+        <li>third</li>
+        
+    </ul>
+
+    <script>
+       const input = document.getElementById('inputText');
+       const button = document.getElementById('butn');
+       const list = document.querySelector('ul');
+
+       function addTask(){
+        const value = input.value;
+
+       const li = document.createElement('li');
+
+       li.textContent = value;
+
+       list.appendChild(li);
+
+
+       }
+
+       button.addEventListener('click', addTask 
+        
+       )
+    </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+<body>
+
+    <div id="app">
+       <h1>{{ message }}</h1> 
+        <button v-on:click="click">Click me!</button>
+       <h1>To-Do-App</h1>
+        <input type="text" v-model="newTask" @keyup.enter="addTask">
+        <button v-on:click="addTask">Add task</button>
+        <ul>
+            <li>first</li>
+            <li>second</li>
+            <li>third</li>
+            <li v-for="todo in todos">
+                {{ todo }}
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        const { createApp } = Vue;
+        createApp({
+        data(){
+            return{
+                message: "Hello Vue!",
+                todos: [],
+                newTask: ''
+            }
+        },
+
+        methods:{
+            click(){
+                this.message = "The button has been clicked!"
+            },
+            addTask(){
+                this.todos.push(this.newTask)
+                this.newTask = ''
+            }
+
+        }
+        }).mount('#app');
+
+
+    </script>
+    
+</body>
+</html>
